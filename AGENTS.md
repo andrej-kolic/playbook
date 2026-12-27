@@ -1,5 +1,5 @@
 # Agent conventions
 
-- **Commit straight to `main`.** No feature branch or PR: this is a solo repo, and other projects get a rule only once it is on `main`, since `pnpm rules:update` pulls the default branch.
-- **Exception: unfinished multi-step work goes on a branch**, such as a skill built one piece at a time. CI runs on every branch, and nothing reaches other projects until it merges into `main`.
+- **Small updates go straight to `main`**, no feature branch or PR required: a wording fix, or one rule or skill edited in one commit.
+- **Anything bigger goes on a branch and ends in a PR**: a new skill, work in several steps, or an issue an agent runs on its own. Other projects get a rule or skill only once it is on `main`.
 - Add or change rules and skills as [CONTRIBUTING.md](CONTRIBUTING.md) says, including its version-line rules.

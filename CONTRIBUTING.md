@@ -13,7 +13,7 @@ pnpm generate           # regenerate this repo's own rules into .claude/rules/ a
 pnpm skills:install     # install the skills from this working tree
 ```
 
-CI runs `pnpm test` and `pnpm generate:check` on Linux, macOS and Windows; `generate:check` fails if the committed rules don't match `.rulesync/`. Commits go straight to `main`, so CI only reports after the push: run `pnpm test:linux` before pushing a change that touches a script.
+CI runs `pnpm test` and `pnpm generate:check` on Linux, macOS and Windows; `generate:check` fails if the committed rules don't match `.rulesync/`. Small updates go straight to `main`, where CI only reports after the push: run `pnpm test:linux` before pushing a change that touches a script.
 
 ## Add a skill
 
