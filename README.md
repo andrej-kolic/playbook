@@ -28,7 +28,7 @@ Each skill's flags are in its `SKILL.md`.
 | `decisions` | Which decisions get a record, asking before writing one, the record's format, and replacing a record |
 | `conversation-style` | Structure of a response: opening, overview then details, closing |
 | `documentation` | Prose in any README or `CONTRIBUTING.md`, and in `docs/` |
-| `jsdoc` | `/** */` API doc comments |
+| `code-comments` | Code comments, `/** */` included: when to write one, and how to make it clear |
 | `git` | When to commit, leaving staging to the user, commit message format, granularity, and what a commit carries |
 | `testing` | What's worth a test, and how to write one that stays useful |
 | `security` | Trust boundaries, secrets, and safe sinks |

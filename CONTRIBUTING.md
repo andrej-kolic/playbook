@@ -29,7 +29,7 @@ CI runs `pnpm test` and `pnpm generate:check` on Linux, macOS and Windows; `gene
 1. Create `.rulesync/rules/<name>.md` with `root: false` and real `globs`. Use `cursor: { alwaysApply: true }` only for a rule with no natural file type, as `conversation-style`, `decisions`, `git`, `testing` and `security` do.
 2. Start the body with the [version lines](#version-lines).
 3. State what the rule does *not* cover, and name the sibling rule that does.
-4. If the rule is about file content (not chat behavior), state a precedence, not just "defer to the project": machine-enforced config → what the project states for agents → the rule's defaults. Whether the repo's existing practice outranks those defaults depends on the rule: for `jsdoc` and `documentation` it does, since matching neighbouring files *is* the requirement; for `git` it does not, since a commit has no neighbours.
+4. If the rule is about file content (not chat behavior), state a precedence, not just "defer to the project": machine-enforced config → what the project states for agents → the rule's defaults. Whether the repo's existing practice outranks those defaults depends on the rule: for `documentation` it does, since matching neighbouring files *is* the requirement; for `git` it does not, since a commit has no neighbours; for `code-comments` it does not, since agents copy bad comments from neighbouring files.
 5. Run `pnpm generate`, and commit the rule together with its generated copies in `.claude/rules/` and `.cursor/rules/`.
 6. Add it to the rules table in the README.
 

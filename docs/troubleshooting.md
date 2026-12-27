@@ -9,6 +9,7 @@
 | An edited skill still behaves the old way | The installed copy is stale. Rerun `pnpm skills:install` and check that the installed file's modified time changed |
 | `playbook rules` stops: `.rulesync/rules/ has rule copies from the old fetch setup` | Run the `git rm` and `pnpm pkg delete` commands it prints, then rerun `playbook rules` |
 | `playbook rules` stops: `rulesync.jsonc sets "delete": true` | Set it to `false` or remove it; otherwise every generate wipes hand-written rules |
+| A rule removed from the playbook still loads | `pnpm rules:update` leaves its generated copy. Delete it from `.claude/rules/` and `.cursor/rules/` |
 | `warning: .gitignore ignores the generated rules` | Delete those lines from `.gitignore`, then commit `.claude/rules/` and `.cursor/rules/` |
 | `rules:outdated` runs `rulesync install --outdated` or `playbook outdated` | The project was set up by an older version; rerun `playbook rules` |
 | `rules:install` shows the generated rules as changed, or `prettier --check` fails on `rulesync.jsonc` | A formatter is rewriting them. Exclude `.claude/rules/`, `.cursor/rules/` and `rulesync.jsonc` from it; `playbook rules` does this only for Prettier |
@@ -21,7 +22,7 @@ A rule on disk is not necessarily in the agent's context. Tested so far:
 - **`.claude/rules/*.md` in a project**: loads at session start, with no `CLAUDE.md` and no import.
 - **A root `AGENTS.md`**: loads on its own, so a `CLAUDE.md` containing only `@AGENTS.md` is redundant.
 - **`~/.claude/rules/*.md`**: loads in any directory, including outside a repo.
-- **Rules with `paths:` frontmatter** (`jsdoc`, `documentation`): do *not* load at session start. They attach when a matching file is touched, so a missing one is usually this, not a broken install.
+- **Rules with `paths:` frontmatter** (`code-comments`, `documentation`): do *not* load at session start. They attach when a matching file is touched, so a missing one is usually this, not a broken install.
 
 To list what actually loaded, run this in the project:
 
